@@ -1,0 +1,4 @@
+# Python tools for Tech Challenge 3. Pinned so every rebuild matches.
+ansible==15.1.0
+ansible-lint==26.11.1
+boto3[crt]==1.45.10

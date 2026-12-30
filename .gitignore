@@ -1,0 +1,33 @@
+# Terraform: local working folder, state and saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Terraform: files that hold my own values
+*.tfvars
+*.tfvars.json
+backend.hcl
+
+# Secrets and keys
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+credentials
+
+# Python and Ansible
+.venv/
+venv/
+__pycache__/
+*.retry
+.ansible/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
