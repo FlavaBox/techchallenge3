@@ -1,0 +1,15 @@
+---
+- name: Set up the web server
+  hosts: web
+  become: true
+
+  roles:
+    - web
+
+  post_tasks:
+    - name: Check that the page works
+      ansible.builtin.uri:
+        url: http://localhost
+        return_content: true
+      register: web_page
+      failed_when: web_message not in web_page.content

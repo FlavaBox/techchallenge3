@@ -1,0 +1,36 @@
+---
+- name: Install Nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Create the website folder
+  ansible.builtin.file:
+    path: "{{ web_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Add the web page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Add the Nginx site settings
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: /etc/nginx/conf.d/techchallenge3.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Apply Nginx settings
+
+- name: Start Nginx now and at every boot
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
