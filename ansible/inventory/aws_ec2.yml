@@ -1,0 +1,15 @@
+---
+# Finds the web server by its tags, so no ID or IP address is written here.
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+filters:
+  tag:Project: techchallenge3
+  instance-state-name: running
+use_deprecated_tags: false
+hostnames:
+  - tag:Name
+compose:
+  ansible_host: instance_id
+groups:
+  web: ec2_tags.Role == "web"
